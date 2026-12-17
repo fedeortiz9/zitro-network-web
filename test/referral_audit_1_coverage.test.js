@@ -79,7 +79,7 @@ test("RA1-W-03: the /ref page promises no money and no automatic attribution, an
   const visible = body.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
 
   // Vocabulario que Google Play (engaño / promesas económicas) y los propios
-  // términos ("ZTR sin valor monetario") no admiten en una invitación.
+  // términos no admiten en una invitación.
   const forbidden = [
     /\bdinero\b/i,
     /\bganancias?\b/i,

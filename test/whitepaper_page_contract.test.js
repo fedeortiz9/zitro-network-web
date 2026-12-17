@@ -32,11 +32,15 @@ function visibleText(html) {
     .replace(/\s+/g, " ");
 }
 
-test("the whitepaper page is v5.4 and states that ZTR has no monetary value, in both languages", () => {
-  assert.match(whitepaper, /Versión 5\.4/);
-  assert.match(whitepaper, /Version 5\.4/);
-  assert.match(whitepaper, /No tiene valor monetario/);
-  assert.match(whitepaper, /It has no monetary value/);
+// FICHA 64 — v5.5: the "no monetary value" notice was removed on purpose; the
+// opening box keeps only that taking part is free (no replacement promise).
+test("the whitepaper page is v5.5 and its opening box only says taking part is free, in both languages", () => {
+  assert.match(whitepaper, /Versión 5\.5, diciembre de 2026/);
+  assert.match(whitepaper, /Version 5\.5, December 2026/);
+  assert.match(whitepaper, /<div class="disclosure lang-es">Participar en Zitro es gratis y no requiere ninguna inversión\.<\/div>/);
+  assert.match(whitepaper, /<div class="disclosure lang-en">Taking part in Zitro is free and requires no investment\.<\/div>/);
+  assert.doesNotMatch(whitepaper, /No tiene valor monetario/);
+  assert.doesNotMatch(whitepaper, /It has no monetary value/);
 });
 
 // HALVING-9 — v5.2: 9 halving stages (0 to 9); the last one starts at
@@ -152,5 +156,5 @@ test("the worker serves /whitepaper/ from static assets with the security header
   assert.match(csp, /font-src 'self'(;|$)/);
   assert.match(csp, /style-src 'unsafe-inline'(;|$)/);
   assert.doesNotMatch(csp, /fonts\.g/);
-  assert.match(await response.text(), /No tiene valor monetario/);
+  assert.match(await response.text(), /Participar en Zitro es gratis y no requiere ninguna inversión/);
 });
